@@ -34,7 +34,7 @@ function posterLoads(url) {
 async function fetchNextApiPage(requestId) {
   const page = nextApiPage;
   const response = await fetch(
-    `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(currentSearchTerm)}&page=${page}`
+    `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(currentSearchTerm)}&page=${page}`,
   );
   if (!response.ok) {
     throw new Error(`Movie search failed (${response.status})`);
@@ -50,10 +50,12 @@ async function fetchNextApiPage(requestId) {
   }
 
   const movies = (data.Search || []).filter(
-    (movie) => movie.Poster && movie.Poster !== "N/A"
+    (movie) => movie.Poster && movie.Poster !== "N/A",
   );
   const posterChecks = await Promise.all(
-    movies.map(async (movie) => ((await posterLoads(movie.Poster)) ? movie : null))
+    movies.map(async (movie) =>
+      (await posterLoads(movie.Poster)) ? movie : null,
+    ),
   );
   if (requestId !== latestRequest) return;
 
@@ -172,7 +174,7 @@ function renderMovies() {
           <h2 class="movie-card__title">${movie.Title}</h2>
           <p class="movie-card__year">${movie.Year}</p>
         </article>
-      `
+      `,
     )
     .join("");
 
@@ -185,7 +187,7 @@ function renderMovies() {
           container.textContent = "No movies with posters found on this page.";
         }
       },
-      { once: true }
+      { once: true },
     );
   });
 }
